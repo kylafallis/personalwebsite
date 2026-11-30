@@ -581,7 +581,7 @@ const SITE_DATA = {
 
   // ── NOW ─────────────────────────────────────────────────────
   now: {
-    updated: "October 2026",
+    updated: "November 2026",
     sections: [
       {
         label: "Research",
@@ -606,7 +606,8 @@ const SITE_DATA = {
         items: [
           "Past 500 students reached across 14+ countries, most competing in a science fair for the first time",
           "Maintaining a free resource library for teachers and a database of 50+ judges and mentors",
-          "Building out the 2026–27 season and the mentor network behind it"
+          "Partnering directly with 5 high schools this season, with a middle school piloting our year-round curriculum",
+          "Built FairGame's first board of directors and growing the judge database through outreach to science fair directors nationwide"
         ]
       },
       {
