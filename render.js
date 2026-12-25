@@ -250,7 +250,9 @@
       '<a class="project-repo" href="' + esc(p.repo) + '" target="_blank" rel="noopener" ' +
         'aria-label="' + esc(p.title) + ' source code on GitHub">Code \u2197</a>' : '';
 
-    return '<div class="project-card' + (p.featured ? ' project-card-featured' : '') + '">' +
+    var idAttr = p.id ? ' id="' + esc(p.id) + '"' : '';
+
+    return '<div class="project-card' + (p.featured ? ' project-card-featured' : '') + '"' + idAttr + '>' +
       media +
       '<div class="project-card-top">' +
         '<div class="project-category">' + esc(p.label) + '</div>' +
