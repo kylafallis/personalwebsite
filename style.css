@@ -13,6 +13,7 @@
   --bg-dark:       #1A2B18;
   --bg-mid:        #EAE6DD;
   --green-primary: #4A7C59;
+  --green-deep:    #3F6E4E; /* text-safe green: 5.29:1 on --bg, 4.75:1 on --bg-mid, 5.29:1 under --text-white */
   --green-mid:     #5C9470;
   --green-light:   #7DAF8A;
   --green-pale:    #C6D9C9;
@@ -77,11 +78,11 @@ p { color: var(--text-mid); max-width: 68ch; }
 
 .section-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--green-light);
+  color: var(--green-deep);
   display: block;
   margin-bottom: 0.75rem;
 }
@@ -203,9 +204,9 @@ nav.nav-transparent {
   letter-spacing: 0.1em !important;
   text-transform: uppercase;
   color: var(--text-white) !important;
-  background: var(--green-primary);
+  background: var(--green-deep);
   padding: 0.55rem 1.3rem;
-  border: 1px solid var(--green-primary);
+  border: 1px solid var(--green-deep);
   transition: var(--transition) !important;
 }
 
@@ -279,9 +280,9 @@ nav.nav-transparent {
 }
 
 .btn-primary {
-  background: var(--green-primary);
+  background: var(--green-deep);
   color: var(--text-white);
-  border-color: var(--green-primary);
+  border-color: var(--green-deep);
 }
 
 .btn-primary:hover {
@@ -361,7 +362,7 @@ button:hover .arrow { transform: translateX(4px); }
 .tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -381,7 +382,7 @@ button:hover .arrow { transform: translateX(4px); }
 /* Status badges */
 .badge {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -411,7 +412,11 @@ button:hover .arrow { transform: translateX(4px); }
 .section-dark h4 { color: var(--text-white); }
 
 .section-dark p { color: rgba(245,242,237,0.72); }
-.section-dark .section-label { color: var(--green-light); }
+.section-dark .section-label,
+.page-hero .section-label,
+.about-hero .section-label,
+.fairgame-section .section-label,
+.contact-info-card .section-label { color: var(--green-light); }
 .section-dark .section-header h2::after { background: var(--green-light); }
 
 /* ── ALT SECTION ─────────────────────────────────────────────── */
@@ -492,7 +497,7 @@ footer {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid rgba(74,124,89,0.12);
-  color: rgba(245,242,237,0.25);
+  color: rgba(245,242,237,0.6);
 }
 
 /* ── SCROLL REVEAL ───────────────────────────────────────────── */
@@ -522,7 +527,7 @@ footer {
 
 .form-group label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -572,7 +577,7 @@ footer {
 
 .skill-domain-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -591,11 +596,11 @@ footer {
 /* ── NOW PAGE ────────────────────────────────────────────────── */
 .now-meta {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--green-light);
+  color: var(--green-deep);
   margin-bottom: 3rem;
   display: flex;
   align-items: center;
@@ -618,7 +623,7 @@ footer {
 
 .now-section-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -677,7 +682,7 @@ footer {
 
 .mediakit-bio-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -727,7 +732,7 @@ footer {
   background: var(--bg-mid);
   padding: 0.8rem 1.4rem;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -911,7 +916,7 @@ footer {
 
 .talk-audience {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--green-primary);
@@ -997,7 +1002,7 @@ footer {
   background: var(--green-primary);
   color: var(--text-white);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   border-bottom: 1px solid rgba(26,43,24,0.25);
@@ -1036,7 +1041,7 @@ footer {
   gap: 0.4rem 1.4rem;
   margin-bottom: 0.7rem;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1123,7 +1128,7 @@ footer {
 
 .tab-status {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-light);
@@ -1240,7 +1245,7 @@ footer {
 @media (hover: hover) {
   .wordle-key:hover { background: var(--green-pale); }
 }
-.wordle-key.wide { max-width: 66px; flex-grow: 1.5; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.wordle-key.wide { max-width: 66px; flex-grow: 1.5; font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .wordle-key.correct { background: var(--green-primary); border-color: var(--green-primary); color: var(--text-white); }
 .wordle-key.present { background: var(--game-present); border-color: var(--game-present); color: var(--text-white); }
 .wordle-key.absent  { background: var(--game-absent);  border-color: var(--game-absent);  color: var(--text-white); }
@@ -1599,7 +1604,7 @@ footer {
   padding: 0.5rem 1rem;
   background: var(--green-pale);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1721,7 +1726,7 @@ footer {
   border: none;
   background: transparent;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1780,7 +1785,7 @@ footer {
 .lb-table th {
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1806,7 +1811,7 @@ footer {
   margin-left: 0.5rem;
   padding: 0.1rem 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   background: var(--green-primary);
@@ -1945,7 +1950,7 @@ footer {
   .games-tabs { gap: 4px; }
   .games-tabs [role="tab"] { padding: 0.6rem 0.45rem; align-items: center; text-align: center; }
   .tab-name { font-size: 0.95rem; }
-  .tab-status { font-size: 0.5rem; letter-spacing: 0.04em; }
+  .tab-status { font-size: 0.6875rem; letter-spacing: 0.04em; overflow-wrap: anywhere; } /* long words like "Beginner" may break on 375px phones rather than push the tab row wider */
   .tracker-bar { gap: 4px; }
   .tracker-score { margin-left: 0; }
   .hive-layout, .trails-layout { grid-template-columns: 1fr; gap: 2rem; }
