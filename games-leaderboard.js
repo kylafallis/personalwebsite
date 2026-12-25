@@ -135,42 +135,12 @@
       .catch(() => { noteEl.textContent = 'The leaderboard is taking a break. Try again in a bit.'; });
   }
 
-  // ── A joke "invoice" for one particular friend ─────────────
-  // Purely a prank: there's no payment form and nothing can be charged.
-  // "Pay Now" just opens the prize video. Shows once, closes normally.
-  const BILLED = /^lily( larson)?$/i;
-  function invoice(name) {
-    const el = document.createElement('div');
-    el.className = 'prize';
-    el.innerHTML =
-      '<div class="prize-window invoice" role="dialog" aria-modal="true" aria-label="Invoice">' +
-        '<button type="button" class="prize-close" aria-label="Close">&times;</button>' +
-        '<span class="section-label">Invoice No. 000001 &middot; Due immediately</span>' +
-        '<h2>Leaderboard Processing Fee</h2>' +
-        '<p class="invoice-to">Billed to: <strong></strong><br>Issued by: His Royal Highness, Nigerian Prince</p>' +
-        '<dl class="invoice-lines">' +
-          '<dt>Premium leaderboard placement</dt><dd>$9,999,999.00</dd>' +
-          '<dt>Royal convenience fee</dt><dd>$0.99</dd>' +
-          '<dt class="total">Total due</dt><dd class="total">$9,999,999.99</dd>' +
-        '</dl>' +
-        '<button type="button" class="btn btn-primary invoice-pay">Pay Now <span class="arrow">→</span></button>' +
-      '</div>';
-    el.querySelector('.invoice-to strong').textContent = name;
-    const close = () => { el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
-    document.addEventListener('keydown', onKey);
-    el.querySelector('.invoice-pay').addEventListener('click', () => { close(); Games.rickroll(); });
-    document.body.appendChild(el);
-    document.body.style.overflow = 'hidden';
-    el.querySelector('.invoice-pay').focus();
-  }
-
   formEl.addEventListener('submit', e => {
     e.preventDefault();
     const prog = Games.progress;
     const name = nameEl.value.replace(/\s+/g, ' ').trim();
     errEl.textContent = '';
     if (name.length < 2) { errEl.textContent = 'Names need at least 2 characters.'; return; }
-    if (BILLED.test(name)) invoice(name);
     const btn = formEl.querySelector('button');
     btn.disabled = true;
     btn.textContent = 'Adding…';
