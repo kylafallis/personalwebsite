@@ -179,11 +179,10 @@ nav.nav-transparent {
 
 .nav-links a {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(245,242,237,0.75);
+  letter-spacing: 0.01em;
+  color: rgba(245,242,237,0.82);
   transition: color 0.25s ease;
   position: relative;
 }
@@ -210,10 +209,9 @@ nav.nav-transparent {
 /* Nav CTA */
 .nav-cta {
   font-family: var(--font-sans);
-  font-size: 0.72rem !important;
+  font-size: 0.95rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase;
+  letter-spacing: 0.01em !important;
   color: var(--text-white) !important;
   background: var(--green-deep);
   padding: 0.55rem 1.3rem;
@@ -802,8 +800,44 @@ footer {
 }
 
 
-/* ── FOOTER LINKS (icon row, injected by render.js) ──────────── */
-.footer-links-wrap { display: flex; }
+/* ── FOOTER LINKS (page row + icon row, injected by render.js) ── */
+.footer-links-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+
+/* The pages that left the top bar (Research, Speaking, Now, Games,
+   Media Kit) live here so every page stays one click away. */
+.footer-pages a {
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  color: rgba(245,242,237,0.86);
+}
+
+/* ── WORK SUB-NAV (Projects / Research) ──────────────────────── */
+.work-tabs {
+  display: flex;
+  gap: 1.8rem;
+  margin-top: 1.8rem;
+}
+
+.work-tabs a {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(245,242,237,0.82);
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.work-tabs a:hover { color: var(--text-white); }
+
+.work-tabs a[aria-current="page"] {
+  color: var(--text-white);
+  border-bottom-color: var(--green-light);
+}
 
 .footer-links a {
   display: inline-flex;
@@ -2002,6 +2036,6 @@ footer {
   .footer-inner { flex-direction: column; text-align: center; }
   .talks-grid { grid-template-columns: 1fr; }
   .footer-links { justify-content: center; }
-  .footer-links-wrap { width: 100%; justify-content: center; }
+  .footer-links-wrap { width: 100%; justify-content: center; align-items: center; }
   .project-meta-right { gap: 0.7rem; }
 }

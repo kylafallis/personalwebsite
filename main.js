@@ -79,9 +79,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── ACTIVE NAV LINK ────────────────────────────────────────
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  // "Work" covers both Projects and Research, listed in data-match.
   document.querySelectorAll('.nav-links a, .nav-overlay a').forEach(a => {
     const href = a.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+    const match = (a.getAttribute('data-match') || href).split(' ');
+    if (match.includes(currentPath) || (currentPath === '' && href === 'index.html')) {
       a.classList.add('active');
     }
   });
