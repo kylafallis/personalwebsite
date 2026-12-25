@@ -1237,7 +1237,9 @@ footer {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.wordle-key:hover { background: var(--green-pale); }
+@media (hover: hover) {
+  .wordle-key:hover { background: var(--green-pale); }
+}
 .wordle-key.wide { max-width: 66px; flex-grow: 1.5; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .wordle-key.correct { background: var(--green-primary); border-color: var(--green-primary); color: var(--text-white); }
 .wordle-key.present { background: var(--game-present); border-color: var(--game-present); color: var(--text-white); }
@@ -1393,7 +1395,11 @@ footer {
 }
 
 .links-tile.long { font-size: clamp(0.6rem, 1.9vw, 0.82rem); }
-.links-tile:hover:not(:disabled) { background: var(--green-pale); }
+/* Hover only on devices that really hover (taps make :hover stick on phones),
+   and never on a selected tile, which must keep its dark background. */
+@media (hover: hover) {
+  .links-tile:not(.selected):not(:disabled):hover { background: var(--green-pale); }
+}
 .links-tile:active:not(:disabled) { transform: scale(0.97); }
 .links-tile.selected { background: var(--bg-dark); border-color: var(--bg-dark); color: var(--text-white); }
 .links-tile:disabled { cursor: default; }
@@ -1494,10 +1500,14 @@ footer {
   transition: background 0.15s ease, transform 0.1s ease;
 }
 
-.hive-cell:hover  { background: var(--green-pale); }
+@media (hover: hover) {
+  .hive-cell:hover  { background: var(--green-pale); }
+}
 .hive-cell:active { transform: scale(0.94); }
 .hive-cell.center { background: var(--game-present); color: var(--text-white); }
-.hive-cell.center:hover { background: #B8931E; }
+@media (hover: hover) {
+  .hive-cell.center:hover { background: #B8931E; }
+}
 
 .game-message.is-good { color: var(--green-primary); }
 
@@ -1674,7 +1684,9 @@ footer {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.trails-cell:hover span  { background: var(--bg-mid); }
+@media (hover: hover) {
+  .trails-cell:hover span  { background: var(--bg-mid); }
+}
 .trails-cell.selected span  { background: var(--green-light); color: var(--text-white); }
 .trails-cell.found span     { background: var(--tone-relish); }
 .trails-cell.spangram span  { background: var(--tone-mustard); }
