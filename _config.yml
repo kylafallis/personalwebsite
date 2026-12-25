@@ -1,0 +1,9 @@
+# GitHub Pages builds this site with Jekyll. These folders hold build tools,
+# private notes and full-size photo originals, so they stay in the repository
+# but are left out of the published site. (Dot folders such as .claude are
+# skipped by Jekyll already.)
+exclude:
+  - docs/
+  - build/
+  - images/originals/
+  - "*.md"
