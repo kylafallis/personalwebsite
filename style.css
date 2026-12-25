@@ -8,18 +8,20 @@
 
 /* ── CSS VARIABLES ──────────────────────────────────────────── */
 :root {
-  --bg:            #F5F2ED;
+  /* White and a very light grey replace the old cream (#F5F2ED) and sand
+     (#EAE6DD); forest green is the one accent. Ratios are WCAG contrast. */
+  --bg:            #FFFFFF;
   --bg-card:       #FFFFFF;
   --bg-dark:       #1A2B18;
-  --bg-mid:        #EAE6DD;
-  --green-primary: #4A7C59;
-  --green-deep:    #3F6E4E; /* text-safe green: 5.29:1 on --bg, 4.75:1 on --bg-mid, 5.29:1 under --text-white */
+  --bg-mid:        #F4F5F3;
+  --green-primary: #3F6E4E; /* text-safe: 5.91:1 on --bg, 5.41:1 on --bg-mid, 5.91:1 under white */
+  --green-deep:    #2F5D3F; /* forest: 7.61:1 on --bg, 6.96:1 on --bg-mid, 6.82:1 under --text-white */
   --green-mid:     #5C9470;
   --green-light:   #7DAF8A;
   --green-pale:    #C6D9C9;
   --text-dark:     #1A2B18;
   --text-mid:      #3D3D3D;
-  --text-light:    #727272;
+  --text-light:    #666666; /* 5.74:1 on --bg, 5.25:1 on --bg-mid */
   --text-white:    #F5F2ED;
   --font-serif:    'Source Serif 4', Georgia, serif;
   --font-sans:     'Outfit', system-ui, sans-serif;
@@ -320,6 +322,16 @@ nav.nav-transparent {
   background: transparent;
   color: var(--green-primary);
   transform: translateY(-2px);
+}
+
+/* On the dark bands the hover text would be dark green on dark green. */
+.hero .btn-primary:hover,
+.page-hero .btn-primary:hover,
+.section-dark .btn-primary:hover,
+.fairgame-section .btn-primary:hover,
+.fairgame-hero-block .btn-primary:hover {
+  color: var(--green-light);
+  border-color: var(--green-light);
 }
 
 .btn-outline {
