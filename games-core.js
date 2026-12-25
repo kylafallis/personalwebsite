@@ -218,7 +218,7 @@ window.Games = (function () {
         '<button type="button" class="prize-close" aria-label="Close">&times;</button>' +
         '<div class="prize-intro">' +
           '<span class="section-label">All five solved</span>' +
-          '<h2>You did it. <em>Every single one.</em></h2>' +
+          '<h2>You did it. Every single one.</h2>' +
           '<p>Unlocking your prize<span class="prize-dots"></span></p>' +
         '</div>' +
       '</div>';
