@@ -246,11 +246,23 @@ nav.nav-transparent {
   z-index: 99;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 80px 0;
 }
 
+/* Auto margins centre the links when they fit and let the list scroll
+   from the top when they don't (short phones, landscape). */
+.nav-overlay > :first-child { margin-top: auto; }
+.nav-overlay > :last-child  { margin-bottom: auto; }
+
 .nav-overlay.open { display: flex; }
+
+@media (max-height: 700px) {
+  .nav-overlay { gap: 1.5rem; }
+}
 
 .nav-overlay a {
   font-family: var(--font-serif);

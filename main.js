@@ -33,13 +33,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const overlay = document.querySelector('.nav-overlay');
 
   if (toggle && overlay) {
-    toggle.addEventListener('click', () => {
-      const isOpen = overlay.classList.toggle('open');
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (!overlay.id) overlay.id = 'nav-overlay';
+    toggle.setAttribute('aria-controls', overlay.id);
+    toggle.setAttribute('aria-expanded', 'false');
+
+    function setMenu(open) {
+      overlay.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 
       // Animate hamburger → X
       const spans = toggle.querySelectorAll('span');
-      if (isOpen) {
+      if (open) {
         spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
         spans[1].style.opacity   = '0';
         spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
@@ -48,18 +53,23 @@ document.addEventListener('DOMContentLoaded', () => {
         spans[1].style.opacity   = '';
         spans[2].style.transform = '';
       }
+    }
+
+    toggle.addEventListener('click', () => {
+      setMenu(!overlay.classList.contains('open'));
     });
 
     // Close on link click
     overlay.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        overlay.classList.remove('open');
-        document.body.style.overflow = '';
-        const spans = toggle.querySelectorAll('span');
-        spans[0].style.transform = '';
-        spans[1].style.opacity   = '';
-        spans[2].style.transform = '';
-      });
+      a.addEventListener('click', () => setMenu(false));
+    });
+
+    // Close on Escape and hand focus back to the menu button
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) {
+        setMenu(false);
+        toggle.focus();
+      }
     });
   }
 
