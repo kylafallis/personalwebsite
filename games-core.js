@@ -217,7 +217,6 @@ window.Games = (function () {
       '<div class="prize-window" role="dialog" aria-modal="true" aria-label="Your prize">' +
         '<button type="button" class="prize-close" aria-label="Close">&times;</button>' +
         '<div class="prize-intro">' +
-          '<span class="section-label">All five solved</span>' +
           '<h2>You did it. Every single one.</h2>' +
           '<p>Unlocking your prize<span class="prize-dots"></span></p>' +
         '</div>' +
@@ -270,7 +269,6 @@ window.Games = (function () {
     const box = document.createElement('div');
     box.className = 'prize-fallback';
     box.innerHTML =
-      '<span class="section-label">Your prize is ready</span>' +
       '<h2>One more click.</h2>' +
       '<a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + PRIZE_VIDEO + '">Claim Prize <span class="arrow">→</span></a>';
     box.querySelector('a').addEventListener('click', () => setTimeout(closePrize, 300));

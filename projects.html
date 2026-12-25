@@ -54,42 +54,16 @@
       align-items: start;
     }
 
-    .fg-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--green-light);
-      border: 1px solid rgba(74,124,89,0.4);
-      padding: 0.3rem 0.8rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .fg-badge::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--green-light);
-      flex-shrink: 0;
-    }
-
     .fairgame-hero-block h2 {
       color: var(--text-white);
       font-size: clamp(1.8rem, 3.5vw, 2.5rem);
       margin-bottom: 1rem;
     }
 
-    .fairgame-hero-block .subtitle {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+    .fairgame-hero-block .fg-role {
+      font-size: 1.05rem;
       font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--green-light);
+      color: var(--text-white);
       margin-bottom: 1.2rem;
     }
 
@@ -269,7 +243,6 @@
 
   <section class="page-hero">
     <div class="container">
-      <span class="section-label">Engineering &amp; Software</span>
       <h1>Projects &amp; Work</h1>
       <p>From AI-powered waste sorting to renewable energy hardware: engineering built to solve real problems, with real outcomes.</p>
     </div>
@@ -282,9 +255,8 @@
       <div class="fairgame-hero-block reveal" id="fairgame">
         <div class="fairgame-hero-block-inner">
           <div>
-            <div class="fg-badge">Founder &amp; Executive Director · Nov 2025 – Present</div>
-            <div class="subtitle">Nonprofit Leadership</div>
             <h2>FairGame Initiative</h2>
+            <p class="fg-role">Founder &amp; Executive Director · Nov 2025 – Present</p>
             <p>FairGame is a nonprofit organization I founded in November 2025 to close the resource and opportunity gap in STEM education, starting with the science fair pipeline that changed my own trajectory.</p>
             <p>We've connected with more than 500 students across 14+ countries, most of them entering their first science fair, backed by a database of 50+ judges and mentors and a free resource library for teachers running fairs without a budget. The work connects underserved students with the mentorship, funding guidance, and institutional access that too often determines who gets to compete at the national level.</p>
             <ul class="fg-highlights-list" id="fg-highlights-list"><!-- prerender:fg-highlights-list --><li>Connected with 500+ students across 14+ countries, most entering a science fair for the first time</li><li>Partnered with COSI and NASA on outreach to first-time competitors</li><li>Built a database of 50+ judges and mentors supporting first-time competitors</li><li>Published a free resource library for teachers running fairs without a budget</li><li>Leads a 5-person team and oversees nonprofit finances, legal compliance, and organizational strategy</li><!-- /prerender:fg-highlights-list --></ul>
@@ -300,9 +272,8 @@
       <div class="fairgame-hero-block reveal" id="eve-waste-block">
         <div class="fairgame-hero-block-inner">
           <div>
-            <div class="fg-badge">Co-Founder &amp; CTO · 2024 – Present</div>
-            <div class="subtitle">Startup · Anaerobic Digestion</div>
             <h2>EvE Waste</h2>
+            <p class="fg-role">Co-Founder &amp; CTO · 2024 – Present</p>
             <p>EvE Waste is a startup I co-founded in 2024. Food manufacturers pay to have organic waste hauled off-site and buried, which is a standing cost for them and a methane problem for everyone else.</p>
             <p>We build modular anaerobic reactors that sit on the manufacturer's own property, digest that waste where it is produced, and turn the digestate into a nutrient additive we sell on. As CTO I lead reactor design, the digestion process, and how a single module scales into a system.</p>
             <ul class="fg-highlights-list" id="eve-highlights-list"><!-- prerender:eve-highlights-list --><li>Co-founded the company in 2024 and lead its technical direction as CTO</li><li>Designs modular anaerobic reactors that deploy on-site at food manufacturers</li><li>Leads system design for the containerized digester, taking it through formal phase-gate design reviews</li><li>Leads software for the Waste Hauling Monitor, a computer-vision system that estimates container fill with an on-device privacy architecture</li><li>Diverts organic waste from landfill at the source, before it is ever hauled</li><li>Pilot running at Clocktower, with testing underway on Ohio State's campus</li><li>Turns digestate into a saleable nutrient additive, so the waste stream pays for itself</li><!-- /prerender:eve-highlights-list --></ul>

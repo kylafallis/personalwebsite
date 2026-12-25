@@ -201,28 +201,18 @@
       padding: 0 0 88px;
     }
 
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
+    /* What she does, in plain words right under the name (it used to be
+       a tiny letter-spaced label above it). */
+    .hero-role {
+      font-family: var(--font-sans);
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
       font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--green-light);
-      margin-bottom: 1.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+      line-height: 1.35;
+      color: var(--text-white);
+      margin-bottom: 1rem;
+      max-width: none;
       opacity: 0;
-      animation: heroFadeUp 0.8s ease 0.3s forwards;
-    }
-
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--green-light);
-      flex-shrink: 0;
+      animation: heroFadeUp 0.9s ease 0.6s forwards;
     }
 
     .hero h1 {
@@ -231,7 +221,7 @@
       font-weight: 500;
       line-height: 0.95;
       letter-spacing: -0.03em;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.2rem;
       max-width: 10ch;
       opacity: 0;
       animation: heroFadeUp 0.9s ease 0.5s forwards;
@@ -493,26 +483,9 @@
       padding: var(--section-pad);
     }
 
-    .seen-in-label {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(245,242,237,0.35);
-      text-align: center;
-      margin-bottom: 3rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .seen-in-label::before,
-    .seen-in-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: rgba(245,242,237,0.1);
+    .seen-in-heading {
+      color: var(--text-white);
+      margin-bottom: 2.5rem;
     }
 
     .seen-in-grid {
@@ -673,8 +646,8 @@
     <div class="hero-overlay"></div>
 
     <div class="hero-inner">
-      <div class="hero-eyebrow">Chemical Engineer · Ohio State University</div>
       <h1>Kyla<br>Fallis.</h1>
+      <p class="hero-role">Chemical Engineer · Ohio State University</p>
       <p class="hero-tagline">
         I work at the intersection of deep-sea electrochemistry, renewable energy,
         and global policy, building systems that close the gap between what science
@@ -706,7 +679,6 @@
   <section class="research-preview">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-label">Featured Research</span>
         <h2>Published &amp; In Press</h2>
         <p>Peer-reviewed work spanning deep-sea electrochemistry, tidal energy, and renewable energy systems.</p>
       </div>
@@ -726,7 +698,6 @@
     <div class="container">
       <div class="fairgame-inner">
         <div class="fairgame-content reveal">
-          <span class="section-label">Nonprofit Leadership</span>
           <h2>FairGame Initiative</h2>
           <p>FairGame is a nonprofit I founded in November 2025 to close the resource and opportunity gap in STEM education, starting with the science fair pipeline that changed my own trajectory.</p>
           <p>We've connected with more than 500 students across 14+ countries, most of them entering their first science fair, backed by a database of 50+ judges and mentors and a free resource library for teachers working without a budget.</p>
@@ -748,7 +719,6 @@
     <div class="container">
       <div class="fairgame-inner">
         <div class="fairgame-content reveal">
-          <span class="section-label">Startup · Anaerobic Digestion</span>
           <h2>EvE Waste</h2>
           <p>A startup I co-founded in 2024. Food manufacturers pay to have organic waste hauled away and buried, which is expensive for them and a methane problem for everyone else.</p>
           <p>We build modular anaerobic reactors that sit on the manufacturer's own site, digest that waste where it is produced, and turn the digestate into a nutrient additive we sell on. As CTO I lead reactor design, the digestion process, and how one module scales into a system.</p>
@@ -769,7 +739,6 @@
   <section class="speaking-teaser">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-label">Public Speaking</span>
         <h2>Taking the Stage</h2>
         <p>From international science fairs to civic retreats, advocating for science, equity, and policy at every level.</p>
       </div>
@@ -785,7 +754,7 @@
   <!-- AS SEEN IN -->
   <section class="as-seen-in">
     <div class="container">
-      <div class="seen-in-label reveal">As Seen In</div>
+      <h2 class="seen-in-heading reveal">As Seen In</h2>
 
       <div class="seen-in-grid reveal" id="seen-in-grid"><!-- prerender:seen-in-grid --><div class="seen-in-item"><a href="https://www.hometownstations.com/news/allen_county/powering-tomorrow-with-compost-bath-high-school-senior-advances-to-international-science-fair/article_f99a4d35-c043-4add-93e2-ee4ebaf897bd.html" target="_blank" rel="noopener"><span class="seen-in-type">News</span><span class="seen-in-source">Hometown Stations</span><span class="seen-in-title">Powering Tomorrow with Compost: Bath Senior Advances to International Science Fair</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item"><a href="https://www.limaohio.com/news/2025/03/11/baths-fallis-a-finalist-in-state-science-fair/" target="_blank" rel="noopener"><span class="seen-in-type">News</span><span class="seen-in-source">Lima Ohio News</span><span class="seen-in-title">Bath's Fallis a Finalist in State Science Fair</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item"><a href="https://www.youtube.com/watch?v=DCksEBo1YXc" target="_blank" rel="noopener"><span class="seen-in-type">Video</span><span class="seen-in-source">YouTube</span><span class="seen-in-title">Kyla Fallis: Speaking Engagement</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">Sustentabilis Terra</span><span class="seen-in-title">Electrogenic Biotransformation of Organic Substrates · Vol. 3, Issue 2</span></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">IEEE</span><span class="seen-in-title">Hybrid ML/DL Framework for Dark Oxygen Flux Production · 2026</span></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">Springer</span><span class="seen-in-title">Physics-Informed DL for Tidal Energy Site Selection · 2026</span></div><!-- /prerender:seen-in-grid --></div>
     </div>
@@ -795,7 +764,6 @@
   <section class="contact-cta-section">
     <div class="container">
       <div class="reveal">
-        <span class="section-label" style="justify-content:center;display:flex;">Get In Touch</span>
         <h2>Let's talk.</h2>
         <p>Whether you're a researcher, recruiter, educator, or someone who wants to build something that matters, I'd love to hear from you.</p>
         <div class="cta-buttons">

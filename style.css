@@ -97,16 +97,6 @@ h4 {
 
 p { color: var(--text-mid); max-width: 68ch; }
 
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--green-deep);
-  display: block;
-  margin-bottom: 0.75rem;
-}
 
 /* ── LAYOUT ─────────────────────────────────────────────────── */
 .container {
@@ -455,11 +445,6 @@ button:hover .arrow { transform: translateX(4px); }
 .section-dark h4 { color: var(--text-white); }
 
 .section-dark p { color: rgba(245,242,237,0.72); }
-.section-dark .section-label,
-.page-hero .section-label,
-.about-hero .section-label,
-.fairgame-section .section-label,
-.contact-info-card .section-label { color: var(--green-light); }
 .section-dark .section-header h2::after { background: var(--green-light); }
 
 /* ── ALT SECTION ─────────────────────────────────────────────── */
@@ -1871,7 +1856,6 @@ footer {
   padding: 2.4rem 2rem 1.8rem;
 }
 
-.invoice .section-label { color: #B23A2E; }
 .invoice h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 1rem; }
 .invoice-to { font-size: 0.92rem; margin-bottom: 1.4rem; }
 
