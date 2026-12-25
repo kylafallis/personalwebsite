@@ -14,7 +14,7 @@ const SITE_DATA = {
   github:   "https://github.com/kylafallis",
   fairgame_url: "https://fairgameinitiative.org",
   resume:   "files/Kyla_Fallis_Resume.pdf",
-  cv:       "files/Kyla_Fallis_CV.pdf",         // ← upload the PDF to files/ ; button hides while null
+  cv:       null,                               // ← set to "files/Kyla_Fallis_CV.pdf" once that PDF is in files/ ; button hides while null
   cal:      "kylafallis",                       // ← Cal.com username
   site_url: "https://kylafallis.com",
 
