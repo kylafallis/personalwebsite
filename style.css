@@ -389,6 +389,71 @@ button:hover .arrow { transform: translateX(4px); }
   gap: 1.5rem;
 }
 
+/* ── LEAD + ROWS ─────────────────────────────────────────────────
+   Replaces grids of same-size cards: the first item stays a full-width
+   card, every other item becomes a plain row divided by a hairline.
+   Add class="lead-rows" to the grid container. `div.` lifts the
+   specificity above each page's own grid and card rules.            */
+div.lead-rows {
+  --row-line: var(--green-pale);
+  display: block;
+  background: none;
+  border: 0;
+  gap: 0;
+}
+
+div.lead-rows > :first-child {
+  margin-bottom: 1.5rem;
+}
+
+div.lead-rows > :not(:first-child),
+div.lead-rows > :not(:first-child):hover {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--row-line);
+  box-shadow: none;
+  transform: none;
+  padding: 1.3rem 0;
+}
+
+div.lead-rows > :last-child:not(:first-child) {
+  border-bottom: 1px solid var(--row-line);
+}
+
+/* Dark bands */
+.as-seen-in div.lead-rows,
+.fairgame-section div.lead-rows,
+.section-dark div.lead-rows { --row-line: rgba(245,242,237,0.16); }
+
+/* Stats as plain rows: value then label on one line, no tiles. */
+div.stat-rows {
+  display: block;
+  background: none;
+  gap: 0;
+}
+
+div.stat-rows > * {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  background: none;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(245,242,237,0.16);
+}
+
+div.stat-rows > :last-child { border-bottom: 1px solid rgba(245,242,237,0.16); }
+
+div.stat-rows .num { min-width: 6.5ch; font-size: 1.9rem; }
+
+div.stat-rows .lbl {
+  margin-top: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(245,242,237,0.86);
+}
+
 /* ── TAGS ────────────────────────────────────────────────────── */
 .tag {
   display: inline-block;

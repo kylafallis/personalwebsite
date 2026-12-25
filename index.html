@@ -504,7 +504,7 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(245,242,237,0.45);
+      color: rgba(245,242,237,0.75);
     }
 
     .seen-in-title {
@@ -527,7 +527,7 @@
 
     .seen-in-item.no-link { cursor: default; }
 
-    .seen-in-item.no-link .seen-in-title { color: rgba(245,242,237,0.4); }
+    .seen-in-item.no-link .seen-in-title { color: rgba(245,242,237,0.75); }
 
     .seen-in-item.no-link .seen-in-arrow { display: none; }
 
@@ -557,6 +557,35 @@
       flex-wrap: wrap;
     }
 
+    /* ── LEAD + ROWS (shared pattern in style.css; home-page sizing) ── */
+    .highlights-grid > :first-child { border: 1px solid var(--green-pale); }
+    .highlights-grid > :not(:first-child) {
+      display: grid;
+      grid-template-columns: 5rem 13rem 1fr;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .highlights-grid > :not(:first-child) .highlight-number { font-size: 2rem; margin: 0; }
+    .highlights-grid > :not(:first-child) .highlight-label { margin: 0; }
+
+    .research-preview-grid > :first-child { padding: 2.6rem; }
+    .research-preview-grid > :first-child h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+    .research-card-home h3 a:hover { color: var(--green-primary); }
+
+    .speaking-list > :first-child { padding: 2.2rem; }
+    .speaking-list > :first-child .event-name { font-size: 1.6rem; }
+
+    .seen-in-grid > :first-child { padding: 2.4rem; }
+    .seen-in-grid > :first-child .seen-in-title { font-size: 1.6rem; }
+    .seen-in-grid > :not(:first-child),
+    .seen-in-grid > :not(:first-child) a {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1.2rem;
+    }
+    .seen-in-grid > :not(:first-child) .seen-in-title { flex: 1 1 18rem; }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
       .fairgame-inner { grid-template-columns: 1fr; gap: 3rem; }
@@ -572,6 +601,8 @@
       .speaking-list   { grid-template-columns: 1fr; }
       .seen-in-grid    { grid-template-columns: 1fr; }
       .fairgame-stats  { grid-template-columns: repeat(2, 1fr); }
+      .highlights-grid > :not(:first-child) { grid-template-columns: 4.5rem 1fr; }
+      .highlights-grid > :not(:first-child) p { grid-column: 1 / -1; }
     }
   </style>
 </head>
@@ -630,7 +661,7 @@
   <!-- HIGHLIGHTS BAR -->
   <section class="highlights">
     <div class="container">
-      <div class="highlights-grid reveal" id="highlights-grid"><!-- prerender:highlights-grid --><div class="highlight-item"><div class="highlight-number" data-count-to="10" data-count-suffix="+">10+</div><div class="highlight-label">Awards &amp; Honors</div><p>EPA Award, ISEF Qualifier, Melvin Scholar, NYSCamp Delegate, and more.</p></div><div class="highlight-item"><div class="highlight-number" data-count-to="3">3</div><div class="highlight-label">Publications</div><p>IEEE, Springer, and Sustentabilis Terra.</p></div><div class="highlight-item"><div class="highlight-number" data-count-to="500" data-count-suffix="+">500+</div><div class="highlight-label">Students Reached</div><p>FairGame Initiative, connecting first-time science fair students across 14+ countries.</p></div><!-- /prerender:highlights-grid --></div>
+      <div class="highlights-grid reveal lead-rows" id="highlights-grid"><!-- prerender:highlights-grid --><div class="highlight-item"><div class="highlight-number" data-count-to="10" data-count-suffix="+">10+</div><div class="highlight-label">Awards &amp; Honors</div><p>EPA Award, ISEF Qualifier, Melvin Scholar, NYSCamp Delegate, and more.</p></div><div class="highlight-item"><div class="highlight-number" data-count-to="3">3</div><div class="highlight-label">Publications</div><p>IEEE, Springer, and Sustentabilis Terra.</p></div><div class="highlight-item"><div class="highlight-number" data-count-to="500" data-count-suffix="+">500+</div><div class="highlight-label">Students Reached</div><p>FairGame Initiative, connecting first-time science fair students across 14+ countries.</p></div><!-- /prerender:highlights-grid --></div>
     </div>
   </section>
 
@@ -644,7 +675,7 @@
         <p>Peer-reviewed work spanning deep-sea electrochemistry, tidal energy, and renewable energy systems.</p>
       </div>
 
-      <div class="research-preview-grid" id="research-preview-grid"><!-- prerender:research-preview-grid --><div class="research-card-home reveal reveal-delay-1"><div class="journal">IEEE · Published 2026</div><h3><a href="research.html#dark-oxygen">A Novel Hybrid ML/DL Framework for Assessing Dark Oxygen Flux Production in the Clarion-Clipperton Zone</a></h3><p>Developed a hybrid machine learning and deep learning framework to quantify dark oxygen production (DOP) flux within the Clarion-Clipperton Zone, the world's most targeted region for commercial deep-sea mining.</p></div><div class="research-card-home reveal reveal-delay-2"><div class="journal">Springer · Published 2026</div><h3><a href="research.html#tidal-energy">A Novel Physics-Informed Deep Learning Framework for Tidal Energy Site Selection</a></h3><p>Introduces a physics-informed deep learning algorithm that embeds hydrodynamic governing equations directly into the neural architecture for tidal energy site selection.</p></div><!-- /prerender:research-preview-grid --></div>
+      <div class="research-preview-grid lead-rows" id="research-preview-grid"><!-- prerender:research-preview-grid --><div class="research-card-home reveal reveal-delay-1"><div class="journal">IEEE · Published 2026</div><h3><a href="research.html#dark-oxygen">A Novel Hybrid ML/DL Framework for Assessing Dark Oxygen Flux Production in the Clarion-Clipperton Zone</a></h3><p>Developed a hybrid machine learning and deep learning framework to quantify dark oxygen production (DOP) flux within the Clarion-Clipperton Zone, the world's most targeted region for commercial deep-sea mining.</p></div><div class="research-card-home reveal reveal-delay-2"><div class="journal">Springer · Published 2026</div><h3><a href="research.html#tidal-energy">A Novel Physics-Informed Deep Learning Framework for Tidal Energy Site Selection</a></h3><p>Introduces a physics-informed deep learning algorithm that embeds hydrodynamic governing equations directly into the neural architecture for tidal energy site selection.</p></div><!-- /prerender:research-preview-grid --></div>
 
       <div class="reveal" style="text-align:center;">
         <a href="research.html" class="btn btn-primary">View All Research <span class="arrow">→</span></a>
@@ -666,7 +697,7 @@
           </div>
         </div>
 
-        <div class="fairgame-stats reveal reveal-delay-1" id="fairgame-stats"><!-- prerender:fairgame-stats --><div class="fg-stat"><div class="num" data-count-to="500" data-count-suffix="+">500+</div><div class="lbl">Students Reached</div></div><div class="fg-stat"><div class="num" data-count-to="14" data-count-suffix="+">14+</div><div class="lbl">Countries</div></div><div class="fg-stat"><div class="num" data-count-to="50" data-count-suffix="+">50+</div><div class="lbl">Judges &amp; Mentors</div></div><div class="fg-stat"><div class="num">Nov '25</div><div class="lbl">Founded</div></div><!-- /prerender:fairgame-stats --></div>
+        <div class="fairgame-stats reveal reveal-delay-1 stat-rows" id="fairgame-stats"><!-- prerender:fairgame-stats --><div class="fg-stat"><div class="num" data-count-to="500" data-count-suffix="+">500+</div><div class="lbl">Students Reached</div></div><div class="fg-stat"><div class="num" data-count-to="14" data-count-suffix="+">14+</div><div class="lbl">Countries</div></div><div class="fg-stat"><div class="num" data-count-to="50" data-count-suffix="+">50+</div><div class="lbl">Judges &amp; Mentors</div></div><div class="fg-stat"><div class="num">Nov '25</div><div class="lbl">Founded</div></div><!-- /prerender:fairgame-stats --></div>
       </div>
     </div>
   </section>
@@ -686,7 +717,7 @@
           </div>
         </div>
 
-        <div class="fairgame-stats reveal reveal-delay-1" id="eve-stats"><!-- prerender:eve-stats --><div class="fg-stat"><div class="num">Co-Founder</div><div class="lbl">&amp; CTO</div></div><div class="fg-stat"><div class="num" data-count-to="2024">2024</div><div class="lbl">Founded</div></div><div class="fg-stat"><div class="num" data-count-to="2">2</div><div class="lbl">Pilot Sites</div></div><div class="fg-stat"><div class="num">On-Site</div><div class="lbl">Waste Diversion</div></div><!-- /prerender:eve-stats --></div>
+        <div class="fairgame-stats reveal reveal-delay-1 stat-rows" id="eve-stats"><!-- prerender:eve-stats --><div class="fg-stat"><div class="num">Co-Founder</div><div class="lbl">&amp; CTO</div></div><div class="fg-stat"><div class="num" data-count-to="2024">2024</div><div class="lbl">Founded</div></div><div class="fg-stat"><div class="num" data-count-to="2">2</div><div class="lbl">Pilot Sites</div></div><div class="fg-stat"><div class="num">On-Site</div><div class="lbl">Waste Diversion</div></div><!-- /prerender:eve-stats --></div>
       </div>
     </div>
   </section>
@@ -701,7 +732,7 @@
         <p>From international science fairs to civic retreats, advocating for science, equity, and policy at every level.</p>
       </div>
 
-      <div class="speaking-list" id="speaking-list"><!-- prerender:speaking-list --><div class="speaking-item reveal reveal-delay-1"><div class="event-org">Center of Science and Industry</div><div class="event-name">COSI Big Science Day: Invited Panelist</div></div><div class="speaking-item reveal reveal-delay-2"><div class="event-org">Society for Science · International</div><div class="event-name">International Science &amp; Engineering Fair (ISEF): Presenter</div></div><div class="speaking-item reveal reveal-delay-3"><div class="event-org">Ohio Academy of Science · Columbus, OH</div><div class="event-name">State Science Day: Research Presenter</div></div><!-- /prerender:speaking-list --></div>
+      <div class="speaking-list lead-rows" id="speaking-list"><!-- prerender:speaking-list --><div class="speaking-item reveal reveal-delay-1"><div class="event-org">Center of Science and Industry</div><div class="event-name">COSI Big Science Day: Invited Panelist</div></div><div class="speaking-item reveal reveal-delay-2"><div class="event-org">Society for Science · International</div><div class="event-name">International Science &amp; Engineering Fair (ISEF): Presenter</div></div><div class="speaking-item reveal reveal-delay-3"><div class="event-org">Ohio Academy of Science · Columbus, OH</div><div class="event-name">State Science Day: Research Presenter</div></div><!-- /prerender:speaking-list --></div>
 
       <div class="reveal" style="text-align:center;">
         <a href="speaking.html" class="btn btn-outline">All Speaking Engagements <span class="arrow">→</span></a>
@@ -714,7 +745,7 @@
     <div class="container">
       <h2 class="seen-in-heading reveal">As Seen In</h2>
 
-      <div class="seen-in-grid reveal" id="seen-in-grid"><!-- prerender:seen-in-grid --><div class="seen-in-item"><a href="https://www.hometownstations.com/news/allen_county/powering-tomorrow-with-compost-bath-high-school-senior-advances-to-international-science-fair/article_f99a4d35-c043-4add-93e2-ee4ebaf897bd.html" target="_blank" rel="noopener"><span class="seen-in-type">News</span><span class="seen-in-source">Hometown Stations</span><span class="seen-in-title">Powering Tomorrow with Compost: Bath Senior Advances to International Science Fair</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item"><a href="https://www.limaohio.com/news/2025/03/11/baths-fallis-a-finalist-in-state-science-fair/" target="_blank" rel="noopener"><span class="seen-in-type">News</span><span class="seen-in-source">Lima Ohio News</span><span class="seen-in-title">Bath's Fallis a Finalist in State Science Fair</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item"><a href="https://www.youtube.com/watch?v=DCksEBo1YXc" target="_blank" rel="noopener"><span class="seen-in-type">Video</span><span class="seen-in-source">YouTube</span><span class="seen-in-title">Kyla Fallis: Speaking Engagement</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">Sustentabilis Terra</span><span class="seen-in-title">Electrogenic Biotransformation of Organic Substrates · Vol. 3, Issue 2</span></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">IEEE</span><span class="seen-in-title">Hybrid ML/DL Framework for Dark Oxygen Flux Production · 2026</span></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">Springer</span><span class="seen-in-title">Physics-Informed DL for Tidal Energy Site Selection · 2026</span></div><!-- /prerender:seen-in-grid --></div>
+      <div class="seen-in-grid reveal lead-rows" id="seen-in-grid"><!-- prerender:seen-in-grid --><div class="seen-in-item"><a href="https://www.hometownstations.com/news/allen_county/powering-tomorrow-with-compost-bath-high-school-senior-advances-to-international-science-fair/article_f99a4d35-c043-4add-93e2-ee4ebaf897bd.html" target="_blank" rel="noopener"><span class="seen-in-type">News</span><span class="seen-in-source">Hometown Stations</span><span class="seen-in-title">Powering Tomorrow with Compost: Bath Senior Advances to International Science Fair</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item"><a href="https://www.limaohio.com/news/2025/03/11/baths-fallis-a-finalist-in-state-science-fair/" target="_blank" rel="noopener"><span class="seen-in-type">News</span><span class="seen-in-source">Lima Ohio News</span><span class="seen-in-title">Bath's Fallis a Finalist in State Science Fair</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item"><a href="https://www.youtube.com/watch?v=DCksEBo1YXc" target="_blank" rel="noopener"><span class="seen-in-type">Video</span><span class="seen-in-source">YouTube</span><span class="seen-in-title">Kyla Fallis: Speaking Engagement</span><span class="seen-in-arrow">↗</span></a></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">Sustentabilis Terra</span><span class="seen-in-title">Electrogenic Biotransformation of Organic Substrates · Vol. 3, Issue 2</span></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">IEEE</span><span class="seen-in-title">Hybrid ML/DL Framework for Dark Oxygen Flux Production · 2026</span></div><div class="seen-in-item no-link"><span class="seen-in-type">Publication</span><span class="seen-in-source">Springer</span><span class="seen-in-title">Physics-Informed DL for Tidal Energy Site Selection · 2026</span></div><!-- /prerender:seen-in-grid --></div>
     </div>
   </section>
 
