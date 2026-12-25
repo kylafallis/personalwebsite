@@ -115,11 +115,13 @@ window.Games = (function () {
 
   // ── TRACKER ────────────────────────────────────────────────
   const barEl = document.getElementById('tracker-bar');
-  const segEls = ids.map(id => {
+  const segEls = ids.map((id, i) => {
     const s = document.createElement('button');
     s.type = 'button';
     s.className = 'tracker-seg';
     s.tabIndex = -1;
+    // Named for screen readers; update() adds the game's status.
+    s.setAttribute('aria-label', tabEls[i].querySelector('.tab-name').textContent);
     s.innerHTML = '<span class="tracker-fill"></span>';
     s.addEventListener('click', () => activate(id));
     barEl.appendChild(s);
@@ -165,6 +167,7 @@ window.Games = (function () {
       // Finished games always fill the full segment, so a loss still reads as "done"
       seg.firstChild.style.width = sum.state === 'done' ? '100%' : (sum.state === 'playing' ? Math.max(12, q * 100) + '%' : '0');
       seg.title = tabEls[i].querySelector('.tab-name').textContent + ': ' + sum.label;
+      seg.setAttribute('aria-label', tabEls[i].querySelector('.tab-name').textContent + ': ' + (sum.label || 'Not started'));
       const st = tabEls[i].querySelector('.tab-status');
       st.textContent = sum.label;
       tabEls[i].dataset.state = sum.state;
