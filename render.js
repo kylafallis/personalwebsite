@@ -43,6 +43,13 @@
     }).join('');
   }
 
+  // First sentence only: the home page keeps one sentence per item and
+  // links through to the full text.
+  function firstSentence(s) {
+    var m = String(s || '').match(/^.*?[.!?](?=\s+[A-Z]|$)/);
+    return m ? m[0] : String(s || '');
+  }
+
   function badgeClass(badge) {
     return badge === 'published' ? 'badge-published' : 'badge-press';
   }
@@ -75,13 +82,12 @@
 
     fill('research-preview-grid',
       featured.map(function (r, i) {
+        // The title is the link; the venue line already says "Published",
+        // so the badge and tag list stay on the Research page.
         return '<div class="research-card-home reveal reveal-delay-' + (i + 1) + '">' +
           '<div class="journal">' + esc(r.card_label) + '</div>' +
-          '<span class="badge ' + badgeClass(r.badge) + '">' + esc(r.badge_text) + '</span>' +
-          '<h3>' + esc(r.title) + '</h3>' +
-          '<p>' + esc(r.summary) + '</p>' +
-          '<div class="tag-list">' + tagList(r.tags) + '</div>' +
-          '<a href="research.html#' + esc(r.id) + '" class="btn btn-ghost" style="margin-top:1rem;">Read More <span class="arrow">\u2192</span></a>' +
+          '<h3><a href="research.html#' + esc(r.id) + '">' + esc(r.title) + '</a></h3>' +
+          '<p>' + esc(firstSentence(r.summary)) + '</p>' +
           '</div>';
       }).join('')
     );
