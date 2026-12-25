@@ -513,13 +513,15 @@ footer {
 }
 
 /* ── SCROLL REVEAL ───────────────────────────────────────────── */
-.reveal {
+/* Only hide content when main.js is running (it adds .js to <html>),
+   so a visitor with scripts off or blocked still sees every section. */
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }

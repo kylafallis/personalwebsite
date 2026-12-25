@@ -2,6 +2,10 @@
 // main.js: Shared JS across all pages
 // ============================================================
 
+// Tell the CSS that scripts run, so .reveal content is only hidden
+// when the scroll observer below is there to show it again.
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ── NAV: TRANSPARENT ON HOME, SOLID EVERYWHERE ELSE ────────
